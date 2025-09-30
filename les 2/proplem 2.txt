@@ -1,0 +1,53 @@
+
+#include <iostream>
+using namespace std;
+
+enum encheckprime { prime = 1, notprime =2 };
+
+int rednum(string message)
+{
+    short int num;
+    cout << "pleace Enter A number ?" << endl;
+    cin >> num;
+
+    return num;
+}
+
+encheckprime checknum(int num)
+{
+    int M = round(num / 2);
+    for (int counter = 2; counter <= M; counter++)
+    {
+        if (num % counter == 0)
+            return encheckprime::notprime;
+    }
+    return encheckprime::prime;
+
+
+}
+ 
+void PrintPrimeNumber(int num)
+{
+
+    cout << "\n";  // Print a newline for better formatting.
+    // Display a header indicating the range being considered.
+    cout << "Prime Numbers from " << 1 << " To " << num;
+    cout << " are : " << endl;
+
+    for (int i = 1; i <= num ; i++)
+    {
+        if (checknum(i) == encheckprime::prime)
+        {
+            cout << i << endl;
+     }
+
+    }
+}
+
+int main()
+{
+    PrintPrimeNumber(rednum("pleace Enter A number "));
+ 
+}
+
+
